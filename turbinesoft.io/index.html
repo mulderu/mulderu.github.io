@@ -5,15 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
+      data-i18n-content="meta.description"
       content="Turbine Soft — AI service outsourcing and development for medical and industrial applications."
     />
-    <title>Turbine Soft | AI Solutions for Medicine and Industry</title>
+    <title data-i18n="meta.title">Turbine Soft | AI Solutions for Medicine and Industry</title>
 
     <!-- Google Fonts (allowed) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -52,8 +53,8 @@
       }
       body {
         margin: 0;
-        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto,
-          Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        font-family: Inter, "Noto Sans KR", system-ui, -apple-system, Segoe UI,
+          Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
         color: var(--text);
         background: radial-gradient(
             1100px 700px at 20% 10%,
@@ -211,6 +212,47 @@
         display: flex;
         align-items: center;
         gap: 10px;
+      }
+
+      /* Language switch (KOR / ENG) */
+      .lang-switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        padding: 3px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .lang-btn {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        padding: 7px 10px;
+        border-radius: 999px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        line-height: 1;
+        transition: background 180ms ease, color 180ms ease;
+      }
+      .lang-btn:hover {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .lang-btn[aria-pressed="true"] {
+        color: #06221f;
+        background: linear-gradient(
+          135deg,
+          rgba(46, 231, 211, 0.95),
+          rgba(78, 162, 255, 0.9)
+        );
+        box-shadow: 0 8px 20px rgba(46, 231, 211, 0.18);
+      }
+      .lang-btn:focus-visible {
+        outline: 2px solid rgba(46, 231, 211, 0.7);
+        outline-offset: 2px;
       }
 
       .btn {
@@ -488,6 +530,56 @@
         font-size: 14px;
       }
 
+      /* Featured product (VisionForge) */
+      .card.featured {
+        border-color: rgba(46, 231, 211, 0.38);
+        background: linear-gradient(
+          180deg,
+          rgba(46, 231, 211, 0.1),
+          rgba(255, 255, 255, 0.05) 55%
+        );
+        box-shadow: 0 18px 50px rgba(46, 231, 211, 0.1);
+      }
+      .card.featured::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          420px 220px at 85% 0%,
+          rgba(46, 231, 211, 0.16),
+          transparent 70%
+        );
+      }
+      .card.featured .card-inner {
+        position: relative;
+        z-index: 1;
+      }
+      .card-badge {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        z-index: 1;
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #06221f;
+        background: linear-gradient(135deg, #2ee7d3, #4ea2ff);
+        box-shadow: 0 8px 20px rgba(46, 231, 211, 0.25);
+        white-space: nowrap;
+      }
+      .product-sub {
+        display: block;
+        margin-top: 5px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: var(--accent);
+      }
+
       .icon {
         width: 44px;
         height: 44px;
@@ -694,6 +786,28 @@
         }
       }
 
+      @media (max-width: 720px) {
+        .nav-actions .btn.primary {
+          display: none;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .brand span {
+          font-size: 14px;
+        }
+        .nav-actions {
+          gap: 6px;
+        }
+        .container.nav {
+          gap: 8px;
+        }
+        .lang-btn {
+          padding: 6px 8px;
+          font-size: 11px;
+        }
+      }
+
       @media (max-width: 560px) {
         .grid.cols-4 {
           grid-template-columns: 1fr;
@@ -761,7 +875,7 @@
   </head>
 
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
     <!-- =========================================================
        Header / Navigation
@@ -869,18 +983,54 @@
         <!-- Desktop nav -->
         <nav aria-label="Primary navigation">
           <ul>
-            <li><a class="nav-link" href="#home">Home</a></li>
-            <li><a class="nav-link" href="#about">About</a></li>
-            <li><a class="nav-link" href="#products">Products</a></li>
-            <li><a class="nav-link" href="#contact">Contact</a></li>
+            <li><a class="nav-link" href="#home" data-i18n="nav.home">Home</a></li>
+            <li><a class="nav-link" href="#about" data-i18n="nav.about">About</a></li>
+            <li>
+              <a class="nav-link" href="#products" data-i18n="nav.products"
+                >Products</a
+              >
+            </li>
+            <li>
+              <a class="nav-link" href="#contact" data-i18n="nav.contact"
+                >Contact</a
+              >
+            </li>
           </ul>
         </nav>
 
         <div class="nav-actions">
+          <div
+            class="lang-switch"
+            role="group"
+            aria-label="Language"
+            data-i18n-aria-label="nav.langLabel"
+          >
+            <button
+              class="lang-btn"
+              type="button"
+              data-lang-set="ko"
+              aria-pressed="true"
+              lang="ko"
+            >
+              KOR
+            </button>
+            <button
+              class="lang-btn"
+              type="button"
+              data-lang-set="en"
+              aria-pressed="false"
+              lang="en"
+            >
+              ENG
+            </button>
+          </div>
+
           <a
             class="btn primary"
             href="#contact"
             aria-label="Contact Turbine Soft"
+            data-i18n="nav.contactCta"
+            data-i18n-aria-label="nav.contactCta"
             >Contact Us</a
           >
 
@@ -889,6 +1039,7 @@
             class="menu-btn"
             id="menuBtn"
             aria-label="Open menu"
+            data-i18n-aria-label="nav.openMenu"
             aria-expanded="false"
             aria-controls="mobilePanel"
           >
@@ -907,10 +1058,14 @@
         aria-label="Mobile navigation"
       >
         <div class="container">
-          <a class="nav-link" href="#home">Home</a>
-          <a class="nav-link" href="#about">About</a>
-          <a class="nav-link" href="#products">Products</a>
-          <a class="nav-link" href="#contact">Contact</a>
+          <a class="nav-link" href="#home" data-i18n="nav.home">Home</a>
+          <a class="nav-link" href="#about" data-i18n="nav.about">About</a>
+          <a class="nav-link" href="#products" data-i18n="nav.products"
+            >Products</a
+          >
+          <a class="nav-link" href="#contact" data-i18n="nav.contact"
+            >Contact</a
+          >
         </div>
       </div>
     </header>
@@ -927,57 +1082,75 @@
           <div class="reveal">
             <div class="kicker">
               <span class="dot" aria-hidden="true"></span>
-              <span>AI service outsourcing & development</span>
+              <span data-i18n="hero.kicker"
+                >AI service outsourcing & development</span
+              >
             </div>
 
             <h1>Turbine Soft</h1>
-            <span
-              >터빈소프트
+            <span data-i18n-html="hero.brandLine"
+              >Turbine Soft
               <span style="color: rgba(255, 255, 255, 0.65); font-weight: 600"
-                >(Turbine Soft)</span
+                >(터빈소프트)</span
               ></span
             >
 
             <p class="tagline">
-              <strong style="color: rgba(255, 255, 255, 0.92); font-weight: 600"
+              <strong
+                style="color: rgba(255, 255, 255, 0.92); font-weight: 600"
+                data-i18n="hero.taglineStrong"
                 >AI Solutions for Medicine and Industry</strong
               ><br />
-              We build high-performance AI systems—from medical imaging analysis
-              to industrial defect inspection—delivered with clarity, speed, and
-              reliability.
+              <span data-i18n="hero.taglineBody"
+                >We build high-performance AI systems—from medical imaging
+                analysis to industrial defect inspection—delivered with clarity,
+                speed, and reliability.</span
+              >
             </p>
 
             <div class="hero-cta">
-              <a class="btn primary" href="#products">Explore Products</a>
-              <a class="btn" href="#about">Learn More</a>
+              <a class="btn primary" href="#products" data-i18n="hero.ctaProducts"
+                >Explore Products</a
+              >
+              <a class="btn" href="#about" data-i18n="hero.ctaMore"
+                >Learn More</a
+              >
             </div>
 
             <div class="pill-row" aria-label="Key capabilities">
-              <span class="pill">Medical Imaging AI</span>
-              <span class="pill">Industrial Vision</span>
-              <span class="pill">Segmentation & Detection</span>
-              <span class="pill">Labeling Tools</span>
+              <span class="pill" data-i18n="hero.pill1">Medical Imaging AI</span>
+              <span class="pill" data-i18n="hero.pill2">Industrial Vision</span>
+              <span class="pill" data-i18n="hero.pill3"
+                >Segmentation & Detection</span
+              >
+              <span class="pill" data-i18n="hero.pill4">Labeling Tools</span>
             </div>
           </div>
 
           <aside class="hero-panel reveal" aria-label="Highlights">
-            <h3>What we deliver</h3>
-            <p>
+            <h3 data-i18n="hero.panelTitle">What we deliver</h3>
+            <p data-i18n="hero.panelText">
               Practical AI solutions built for real-world constraints—accuracy,
               performance, and deployment readiness.
             </p>
             <div class="stats" role="list">
               <div class="stat" role="listitem">
-                <strong>Medical AI</strong>
-                <span>CT/MR Segmentation, X-ray Analysis</span>
+                <strong data-i18n="hero.stat1Title">Medical AI</strong>
+                <span data-i18n="hero.stat1Text"
+                  >CT/MR Segmentation, X-ray Analysis</span
+                >
               </div>
               <div class="stat" role="listitem">
-                <strong>Industrial AI</strong>
-                <span>Defect Inspection Systems</span>
+                <strong data-i18n="hero.stat2Title">Industrial AI</strong>
+                <span data-i18n="hero.stat2Text"
+                  >Defect Inspection Systems</span
+                >
               </div>
               <div class="stat" role="listitem">
-                <strong>Vision AI</strong>
-                <span>Custom Image Analysis Solutions</span>
+                <strong data-i18n="hero.stat3Title">VisionForge</strong>
+                <span data-i18n="hero.stat3Text"
+                  >Labeling · Training · Testing</span
+                >
               </div>
             </div>
           </aside>
@@ -990,8 +1163,8 @@
       <section class="section" id="about" aria-label="About Turbine Soft">
         <div class="container">
           <div class="section-title reveal">
-            <h2>About</h2>
-            <p>
+            <h2 data-i18n="about.title">About</h2>
+            <p data-i18n="about.lead">
               Turbine Soft specializes in AI outsourcing development, delivering
               cutting-edge artificial intelligence solutions for medical and
               industrial applications.
@@ -1000,24 +1173,33 @@
 
           <div class="grid cols-2">
             <div class="panel reveal">
-              <h3>Company Overview</h3>
-              <p>
+              <h3 data-i18n="about.overviewTitle">Company Overview</h3>
+              <p data-i18n="about.overviewText">
                 We partner with teams to plan, build, and deploy AI-driven
                 products—covering data pipelines, model development, validation,
                 and production integration.
               </p>
               <ul>
-                <li>End-to-end AI development (prototype → deployment)</li>
-                <li>Computer vision & medical imaging expertise</li>
-                <li>Performance-focused, maintainable implementations</li>
+                <li data-i18n="about.li1">
+                  End-to-end AI development (prototype → deployment)
+                </li>
+                <li data-i18n="about.li2">
+                  Computer vision & medical imaging expertise
+                </li>
+                <li data-i18n="about.li3">
+                  Performance-focused, maintainable implementations
+                </li>
               </ul>
 
-              <div class="address" aria-label="Company address">
+              <div
+                class="address"
+                aria-label="Company address"
+                data-i18n-html="about.addressHtml"
+              >
                 <strong style="color: rgba(255, 255, 255, 0.9)">Address</strong
                 ><br />
-                서울특별시 금천구 가산디지털1로 219, 벽산디지털밸리 6차 12층
-                1209호 (08501)<br />
-                (가산동, 벽산디지털밸리 6차)<br /><br />
+                12F, No. 1209, Byeoksan Digital Valley 6, 219 Gasan digital 1-ro,<br />
+                Geumcheon-gu, Seoul, Republic of Korea (Gasan-dong) ZIP 08501<br /><br />
               </div>
             </div>
 
@@ -1045,8 +1227,8 @@
       <section class="section" id="products" aria-label="Products and Services">
         <div class="container">
           <div class="section-title reveal">
-            <h2>Products & Services</h2>
-            <p>
+            <h2 data-i18n="products.title">Products & Services</h2>
+            <p data-i18n="products.lead">
               Four focused offerings—built to ship. Each solution is designed
               for real production environments and measurable outcomes.
             </p>
@@ -1073,14 +1255,18 @@
                     />
                   </svg>
                 </div>
-                <h3>Medical AI</h3>
-                <p>
+                <h3 data-i18n="product.medical.title">Medical AI</h3>
+                <p data-i18n="product.medical.desc">
                   CT/MR image segmentation and X-ray analysis systems designed
                   for accuracy, speed, and clinical workflows.
                 </p>
                 <div class="pill-row">
-                  <span class="pill">CT / MR Segmentation</span>
-                  <span class="pill">X-ray Analysis</span>
+                  <span class="pill" data-i18n="product.medical.pill1"
+                    >CT / MR Segmentation</span
+                  >
+                  <span class="pill" data-i18n="product.medical.pill2"
+                    >X-ray Analysis</span
+                  >
                 </div>
               </div>
             </article>
@@ -1104,22 +1290,29 @@
                     />
                   </svg>
                 </div>
-                <h3>Industrial AI</h3>
-                <p>
+                <h3 data-i18n="product.industrial.title">Industrial AI</h3>
+                <p data-i18n="product.industrial.desc">
                   Defect inspection systems for manufacturing lines—robust
                   detection with low latency and practical QA integration.
                 </p>
                 <div class="pill-row">
-                  <span class="pill">Defect Detection</span>
-                  <span class="pill">Line Deployment</span>
+                  <span class="pill" data-i18n="product.industrial.pill1"
+                    >Defect Detection</span
+                  >
+                  <span class="pill" data-i18n="product.industrial.pill2"
+                    >Line Deployment</span
+                  >
                 </div>
               </div>
             </article>
 
-            <!-- Vision AI -->
-            <article class="card reveal">
+            <!-- VisionForge (all-in-one vision AI product) -->
+            <article class="card featured reveal">
+              <span class="card-badge" data-i18n="product.vision.badge"
+                >All-in-One</span
+              >
               <div class="card-inner">
-                <div class="icon" aria-hidden="true" title="Vision AI icon">
+                <div class="icon" aria-hidden="true" title="VisionForge icon">
                   <svg viewBox="0 0 24 24" fill="none">
                     <path
                       d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"
@@ -1134,15 +1327,38 @@
                     />
                   </svg>
                 </div>
-                <h3>Vision AI</h3>
-                <p>
-                  Advanced image analysis solutions—custom models for detection,
-                  segmentation, tracking, and classification.
+                <h3>
+                  <!-- mulder -->
+                  <a href="https://visionforge.turbinesoft.io">
+                    <span data-i18n="product.vision.title">
+                      VisionForge
+                    </span>
+                    <span class="text-yellow"> &nbsp;goto DEMO&nbsp; </demo>
+                  </a>
+                  <span
+                    class="product-sub"
+                    data-i18n="product.vision.subtitle"
+                    >Labeling · Training · Testing</span
+                  >
+                </h3>
+                <p data-i18n="product.vision.desc">
+                  An all-in-one vision AI product for labeling, training, and
+                  testing in one place—from dataset creation to model training
+                  and field validation in a single workflow.
                 </p>
                 <div class="pill-row">
-                  <span class="pill">Detection</span>
-                  <span class="pill">Segmentation</span>
-                  <span class="pill">Tracking</span>
+                  <span class="pill" data-i18n="product.vision.pill1"
+                    >Labeling</span
+                  >
+                  <span class="pill" data-i18n="product.vision.pill2"
+                    >Training</span
+                  >
+                  <span class="pill" data-i18n="product.vision.pill3"
+                    >Testing</span
+                  >
+                  <span class="pill" data-i18n="product.vision.pill4"
+                    >Deployment</span
+                  >
                 </div>
               </div>
             </article>
@@ -1177,14 +1393,18 @@
                     />
                   </svg>
                 </div>
-                <h3>Labeling Tool</h3>
-                <p>
+                <h3 data-i18n="product.labeling.title">Labeling Tool</h3>
+                <p data-i18n="product.labeling.desc">
                   Annotation tool supporting Bounding Box (bbox) and
                   Segmentation workflows for efficient dataset creation.
                 </p>
                 <div class="pill-row">
-                  <span class="pill">Bounding Box (bbox)</span>
-                  <span class="pill">Segmentation</span>
+                  <span class="pill" data-i18n="product.labeling.pill1"
+                    >Bounding Box (bbox)</span
+                  >
+                  <span class="pill" data-i18n="product.labeling.pill2"
+                    >Segmentation</span
+                  >
                 </div>
               </div>
             </article>
@@ -1198,8 +1418,8 @@
       <section class="section" id="contact" aria-label="Contact Turbine Soft">
         <div class="container">
           <div class="section-title reveal">
-            <h2>Contact</h2>
-            <p>
+            <h2 data-i18n="contact.title">Contact</h2>
+            <p data-i18n="contact.lead">
               Have a project in mind? Tell us what you’re building—we’ll respond
               with practical next steps.
             </p>
@@ -1207,34 +1427,39 @@
 
           <div class="grid cols-2">
             <div class="panel reveal">
-              <h3>Send an inquiry</h3>
+              <h3 data-i18n="contact.formTitle">Send an inquiry</h3>
 
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLScYESHfB-L0090FBt8annxZEQRhQiLV0mq6zNH3Yey3nnLy4g/viewform"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn primary"
-                >Click here to open the inquiry form.</a>
+              <p>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLScYESHfB-L0090FBt8annxZEQRhQiLV0mq6zNH3Yey3nnLy4g/viewform"
+                  target="_new"
+                  style="font-size: 1em;"
+                >
+                  [[ Google forms 를 이용하여 문의 남기기 ]]
+                </a>
+              </p>
 
               <form id="inquiryForm" novalidate style="display: none;">
                 <div class="form-row">
                   <label>
-                    Name
+                    <span data-i18n="contact.nameLabel">Name</span>
                     <input
                       name="name"
                       type="text"
                       autocomplete="name"
                       required
                       placeholder="Your name"
+                      data-i18n-placeholder="contact.namePlaceholder"
                     />
                   </label>
                   <label>
-                    Email
+                    <span data-i18n="contact.emailLabel">Email</span>
                     <input
                       name="email"
                       type="email"
                       autocomplete="email"
                       required
                       placeholder="you@company.com"
+                      data-i18n-placeholder="contact.emailPlaceholder"
                     />
                   </label>
                 </div>
@@ -1242,22 +1467,30 @@
                 <!-- Optional tags (schema에 있음) -->
                 <div class="form-row">
                   <label>
-                    Company (optional)
-                    <input name="maintag" type="text" placeholder="ABC inc." />
+                    <span data-i18n="contact.companyLabel"
+                      >Company (optional)</span
+                    >
+                    <input
+                      name="maintag"
+                      type="text"
+                      placeholder="ABC inc."
+                      data-i18n-placeholder="contact.companyPlaceholder"
+                    />
                   </label>
                 </div>
 
                 <label>
-                  Message
+                  <span data-i18n="contact.messageLabel">Message</span>
                   <textarea
                     name="message"
                     required
                     placeholder="Briefly describe your goals, data, timeline, and any constraints."
+                    data-i18n-placeholder="contact.messagePlaceholder"
                   ></textarea>
                 </label>
 
                 <button class="btn primary" id="inquirySubmitBtn" type="submit">
-                  Submit
+                  <span data-i18n="contact.submit">Submit</span>
                 </button>
 
                 <!-- Status message area -->
@@ -1268,7 +1501,7 @@
                   aria-live="polite"
                 ></div>
 
-                <div class="form-note">
+                <div class="form-note" data-i18n="contact.formNote">
                   This form sends data via AJAX (fetch) to your Strapi API
                   endpoint.
                 </div>
@@ -1276,23 +1509,20 @@
             </div>
 
             <div class="panel reveal">
-              <h3>Office & Details</h3>
-              <p>
+              <h3 data-i18n="contact.detailsTitle">Office & Details</h3>
+              <p data-i18n="contact.detailsText">
                 We’re based in Seoul and work with clients globally. If you
                 prefer email or phone, use the placeholders below.
               </p>
 
-              <div class="address" aria-label="Company address">
+              <div
+                class="address"
+                aria-label="Company address"
+                data-i18n-html="contact.addressHtml"
+              >
                 <strong style="color: rgba(255, 255, 255, 0.9)"
-                  >주소 (Address)</strong
+                  >Address</strong
                 ><br />
-                <span style="color: rgba(255, 255, 255, 0.9); font-weight: 600"
-                  >터빈소프트 (Turbine Soft)</span
-                ><br />
-                서울특별시 금천구 가산디지털1로 219, 벽산디지털밸리 6차 12층
-                1209호 (08501)<br />
-                (가산동, 벽산디지털밸리 6차)<br /><br />
-
                 <span style="color: rgba(255, 255, 255, 0.9); font-weight: 600"
                   >Turbine Soft</span
                 ><br />
@@ -1302,14 +1532,21 @@
               </div>
 
               <div class="address">
-                <strong style="color: rgba(255, 255, 255, 0.9)">Email</strong
+                <strong
+                  style="color: rgba(255, 255, 255, 0.9)"
+                  data-i18n="contact.emailLabel"
+                  >Email</strong
                 ><br />
                 mulder@turbinesoft.io<br /><br />
               </div>
 
               <div class="pill-row" style="margin-top: 16px">
-                <a class="btn" href="#products">View offerings</a>
-                <a class="btn primary" href="#home">Back to top</a>
+                <a class="btn" href="#products" data-i18n="contact.viewOfferings"
+                  >View offerings</a
+                >
+                <a class="btn primary" href="#home" data-i18n="contact.backTop"
+                  >Back to top</a
+                >
               </div>
             </div>
           </div>
@@ -1327,11 +1564,13 @@
             <span class="brand-mark" aria-hidden="true"></span>
             <span>Turbine Soft</span>
           </div>
-          <p>
+          <p data-i18n-html="footer.addressHtml">
             12F, No. 1209, 219 Gasan digital 1-ro, Geumcheon-gu, Seoul, Republic
             of Korea (Gasan-dong, Byeoksan Digital Valley 6)
           </p>
-          <p>© 2025 Turbine Soft. All rights reserved.</p>
+          <p data-i18n="footer.copyright">
+            © 2025 Turbine Soft. All rights reserved.
+          </p>
         </div>
 
         <div class="social" aria-label="Social links (placeholders)">
@@ -1353,7 +1592,319 @@
        - Smooth scroll offset for sticky header
        - IntersectionObserver scroll reveal
        - particles.js init (custom tuned config)
+       - KOR / ENG language switch
        ========================================================= */
+
+      // ---------- Language dictionary ----------
+      const I18N = {
+        ko: {
+          "meta.title": "터빈소프트 | 의료·산업을 위한 AI 솔루션",
+          "meta.description":
+            "터빈소프트 — 의료 및 산업 분야를 위한 AI 서비스 아웃소싱과 개발.",
+
+          skip: "본문으로 건너뛰기",
+
+          "nav.home": "홈",
+          "nav.about": "회사소개",
+          "nav.products": "제품",
+          "nav.contact": "문의",
+          "nav.contactCta": "문의하기",
+          "nav.langLabel": "언어 선택",
+          "nav.openMenu": "메뉴 열기",
+
+          "hero.kicker": "AI 서비스 아웃소싱 & 개발",
+          "hero.brandLine":
+            '터빈소프트 <span style="color: rgba(255, 255, 255, 0.65); font-weight: 600">(Turbine Soft)</span>',
+          "hero.taglineStrong": "의료와 산업을 위한 AI 솔루션",
+          "hero.taglineBody":
+            "의료 영상 분석부터 산업용 결함 검사까지, 고성능 AI 시스템을 명확하고 빠르며 안정적으로 구축합니다.",
+          "hero.ctaProducts": "제품 살펴보기",
+          "hero.ctaMore": "더 알아보기",
+          "hero.pill1": "의료 영상 AI",
+          "hero.pill2": "산업용 비전",
+          "hero.pill3": "세그멘테이션 & 검출",
+          "hero.pill4": "라벨링 도구",
+          "hero.panelTitle": "우리가 제공하는 것",
+          "hero.panelText":
+            "실제 현장의 제약을 고려한 실용적인 AI 솔루션—정확도, 성능, 배포 준비성까지 갖춥니다.",
+          "hero.stat1Title": "의료 AI",
+          "hero.stat1Text": "CT·MR 세그멘테이션, X-ray 분석",
+          "hero.stat2Title": "산업 AI",
+          "hero.stat2Text": "결함 검사 시스템",
+          "hero.stat3Title": "VisionForge",
+          "hero.stat3Text": "라벨링 · 학습 · 테스트",
+
+          "about.title": "회사 소개",
+          "about.lead":
+            "터빈소프트는 의료 및 산업 분야를 위한 최첨단 인공지능 솔루션을 제공하는 AI 아웃소싱 개발 전문 기업입니다.",
+          "about.overviewTitle": "회사 개요",
+          "about.overviewText":
+            "데이터 파이프라인, 모델 개발, 검증, 프로덕션 통합까지—AI 기반 제품을 함께 기획하고 구축하며 배포합니다.",
+          "about.li1": "엔드투엔드 AI 개발 (프로토타입 → 배포)",
+          "about.li2": "컴퓨터 비전 & 의료 영상 전문성",
+          "about.li3": "성능 중심의 유지보수 가능한 구현",
+          "about.addressHtml":
+            '<strong style="color: rgba(255, 255, 255, 0.9)">주소</strong><br />서울특별시 금천구 가산디지털1로 219, 벽산디지털밸리 6차 12층 1209호 (08501)<br />(가산동, 벽산디지털밸리 6차)<br /><br />',
+
+          "products.title": "제품 & 서비스",
+          "products.lead":
+            "실제 프로덕션 환경과 측정 가능한 성과를 목표로 설계된 네 가지 핵심 제품입니다.",
+
+          "product.medical.title": "의료 AI",
+          "product.medical.desc":
+            "정확도와 속도, 임상 워크플로를 고려해 설계된 CT/MR 영상 세그멘테이션 및 X-ray 분석 시스템.",
+          "product.medical.pill1": "CT / MR 세그멘테이션",
+          "product.medical.pill2": "X-ray 분석",
+
+          "product.industrial.title": "산업 AI",
+          "product.industrial.desc":
+            "제조 라인을 위한 결함 검사 시스템—낮은 지연 시간과 실용적인 QA 연동을 갖춘 견고한 검출.",
+          "product.industrial.pill1": "결함 검출",
+          "product.industrial.pill2": "라인 배포",
+
+          "product.vision.badge": "올인원",
+          "product.vision.title": "VisionForge",
+          "product.vision.subtitle": "라벨링 · 학습 · 테스트",
+          "product.vision.desc":
+            "라벨링부터 학습, 테스트까지 한 곳에서 수행하는 올인원 비전 AI 제품입니다. 데이터셋 구축에서 모델 학습과 현장 검증까지 하나의 워크플로로 완성하세요.",
+          "product.vision.pill1": "라벨링",
+          "product.vision.pill2": "학습",
+          "product.vision.pill3": "테스트",
+          "product.vision.pill4": "배포",
+
+          "product.labeling.title": "라벨링 도구",
+          "product.labeling.desc":
+            "효율적인 데이터셋 구축을 위한 Bounding Box(bbox) 및 세그멘테이션 워크플로를 지원하는 어노테이션 도구.",
+          "product.labeling.pill1": "바운딩 박스 (bbox)",
+          "product.labeling.pill2": "세그멘테이션",
+
+          "contact.title": "문의",
+          "contact.lead":
+            "진행 중인 프로젝트가 있으신가요? 무엇을 만들고 계신지 알려주시면 실질적인 다음 단계를 안내해 드립니다.",
+          "contact.formTitle": "문의 보내기",
+          "contact.nameLabel": "이름",
+          "contact.namePlaceholder": "성함을 입력해 주세요",
+          "contact.emailLabel": "이메일",
+          "contact.emailPlaceholder": "you@company.com",
+          "contact.companyLabel": "회사 (선택)",
+          "contact.companyPlaceholder": "ABC inc.",
+          "contact.messageLabel": "메시지",
+          "contact.messagePlaceholder":
+            "목표, 데이터, 일정, 제약 사항을 간단히 설명해 주세요.",
+          "contact.submit": "보내기",
+          "contact.formNote":
+            "이 폼은 Strapi API 엔드포인트로 AJAX(fetch) 전송됩니다.",
+          "contact.detailsTitle": "오피스 & 연락처",
+          "contact.detailsText":
+            "서울에 기반을 두고 전 세계 고객과 협업합니다. 이메일이나 전화를 선호하시면 아래 정보를 이용해 주세요.",
+          "contact.addressHtml":
+            '<strong style="color: rgba(255, 255, 255, 0.9)">주소 (Address)</strong><br /><span style="color: rgba(255, 255, 255, 0.9); font-weight: 600">터빈소프트 (Turbine Soft)</span><br />서울특별시 금천구 가산디지털1로 219, 벽산디지털밸리 6차 12층 1209호 (08501)<br />(가산동, 벽산디지털밸리 6차)<br /><br /><span style="color: rgba(255, 255, 255, 0.9); font-weight: 600">Turbine Soft</span><br />12F, No. 1209, Byeoksan Digital Valley 6, 219 Gasan digital 1-ro,<br />Geumcheon-gu, Seoul, Republic of Korea (Gasan-dong) ZIP 08501',
+          "contact.viewOfferings": "제품 보기",
+          "contact.backTop": "맨 위로",
+
+          "footer.addressHtml":
+            "서울특별시 금천구 가산디지털1로 219, 벽산디지털밸리 6차 12층 1209호 (08501)",
+          "footer.copyright": "© 2025 Turbine Soft. 모든 권리 보유.",
+
+          "form.required": "필수 항목(Name, Email, Message)을 입력해 주세요.",
+          "form.invalidEmail": "올바른 이메일 형식이 아닙니다.",
+          "form.sending": "전송 중...",
+          "form.success":
+            "문의가 성공적으로 전송되었습니다. 빠르게 답변드리겠습니다.",
+          "form.failure":
+            "전송에 실패했습니다. 잠시 후 다시 시도해 주세요. ({error})",
+        },
+        en: {
+          "meta.title": "Turbine Soft | AI Solutions for Medicine and Industry",
+          "meta.description":
+            "Turbine Soft — AI service outsourcing and development for medical and industrial applications.",
+
+          skip: "Skip to content",
+
+          "nav.home": "Home",
+          "nav.about": "About",
+          "nav.products": "Products",
+          "nav.contact": "Contact",
+          "nav.contactCta": "Contact Us",
+          "nav.langLabel": "Select language",
+          "nav.openMenu": "Open menu",
+
+          "hero.kicker": "AI service outsourcing & development",
+          "hero.brandLine":
+            'Turbine Soft <span style="color: rgba(255, 255, 255, 0.65); font-weight: 600">(터빈소프트)</span>',
+          "hero.taglineStrong": "AI Solutions for Medicine and Industry",
+          "hero.taglineBody":
+            "We build high-performance AI systems—from medical imaging analysis to industrial defect inspection—delivered with clarity, speed, and reliability.",
+          "hero.ctaProducts": "Explore Products",
+          "hero.ctaMore": "Learn More",
+          "hero.pill1": "Medical Imaging AI",
+          "hero.pill2": "Industrial Vision",
+          "hero.pill3": "Segmentation & Detection",
+          "hero.pill4": "Labeling Tools",
+          "hero.panelTitle": "What we deliver",
+          "hero.panelText":
+            "Practical AI solutions built for real-world constraints—accuracy, performance, and deployment readiness.",
+          "hero.stat1Title": "Medical AI",
+          "hero.stat1Text": "CT/MR Segmentation, X-ray Analysis",
+          "hero.stat2Title": "Industrial AI",
+          "hero.stat2Text": "Defect Inspection Systems",
+          "hero.stat3Title": "VisionForge",
+          "hero.stat3Text": "Labeling · Training · Testing",
+
+          "about.title": "About",
+          "about.lead":
+            "Turbine Soft specializes in AI outsourcing development, delivering cutting-edge artificial intelligence solutions for medical and industrial applications.",
+          "about.overviewTitle": "Company Overview",
+          "about.overviewText":
+            "We partner with teams to plan, build, and deploy AI-driven products—covering data pipelines, model development, validation, and production integration.",
+          "about.li1": "End-to-end AI development (prototype → deployment)",
+          "about.li2": "Computer vision & medical imaging expertise",
+          "about.li3": "Performance-focused, maintainable implementations",
+          "about.addressHtml":
+            '<strong style="color: rgba(255, 255, 255, 0.9)">Address</strong><br />12F, No. 1209, Byeoksan Digital Valley 6, 219 Gasan digital 1-ro,<br />Geumcheon-gu, Seoul, Republic of Korea (Gasan-dong) ZIP 08501<br /><br />',
+
+          "products.title": "Products & Services",
+          "products.lead":
+            "Four focused offerings—built to ship. Each solution is designed for real production environments and measurable outcomes.",
+
+          "product.medical.title": "Medical AI",
+          "product.medical.desc":
+            "CT/MR image segmentation and X-ray analysis systems designed for accuracy, speed, and clinical workflows.",
+          "product.medical.pill1": "CT / MR Segmentation",
+          "product.medical.pill2": "X-ray Analysis",
+
+          "product.industrial.title": "Industrial AI",
+          "product.industrial.desc":
+            "Defect inspection systems for manufacturing lines—robust detection with low latency and practical QA integration.",
+          "product.industrial.pill1": "Defect Detection",
+          "product.industrial.pill2": "Line Deployment",
+
+          "product.vision.badge": "All-in-One",
+          "product.vision.title": "VisionForge",
+          "product.vision.subtitle": "Labeling · Training · Testing",
+          "product.vision.desc":
+            "An all-in-one vision AI product for labeling, training, and testing in one place—from dataset creation to model training and field validation in a single workflow.",
+          "product.vision.pill1": "Labeling",
+          "product.vision.pill2": "Training",
+          "product.vision.pill3": "Testing",
+          "product.vision.pill4": "Deployment",
+
+          "product.labeling.title": "Labeling Tool",
+          "product.labeling.desc":
+            "Annotation tool supporting Bounding Box (bbox) and Segmentation workflows for efficient dataset creation.",
+          "product.labeling.pill1": "Bounding Box (bbox)",
+          "product.labeling.pill2": "Segmentation",
+
+          "contact.title": "Contact",
+          "contact.lead":
+            "Have a project in mind? Tell us what you’re building—we’ll respond with practical next steps.",
+          "contact.formTitle": "Send an inquiry",
+          "contact.nameLabel": "Name",
+          "contact.namePlaceholder": "Your name",
+          "contact.emailLabel": "Email",
+          "contact.emailPlaceholder": "you@company.com",
+          "contact.companyLabel": "Company (optional)",
+          "contact.companyPlaceholder": "ABC inc.",
+          "contact.messageLabel": "Message",
+          "contact.messagePlaceholder":
+            "Briefly describe your goals, data, timeline, and any constraints.",
+          "contact.submit": "Submit",
+          "contact.formNote":
+            "This form sends data via AJAX (fetch) to your Strapi API endpoint.",
+          "contact.detailsTitle": "Office & Details",
+          "contact.detailsText":
+            "We’re based in Seoul and work with clients globally. If you prefer email or phone, use the placeholders below.",
+          "contact.addressHtml":
+            '<strong style="color: rgba(255, 255, 255, 0.9)">Address</strong><br /><span style="color: rgba(255, 255, 255, 0.9); font-weight: 600">Turbine Soft</span><br />12F, No. 1209, Byeoksan Digital Valley 6, 219 Gasan digital 1-ro,<br />Geumcheon-gu, Seoul, Republic of Korea (Gasan-dong) ZIP 08501<br /><br /><span style="color: rgba(255, 255, 255, 0.9); font-weight: 600">터빈소프트 (Turbine Soft)</span><br />서울특별시 금천구 가산디지털1로 219, 벽산디지털밸리 6차 12층 1209호 (08501)',
+          "contact.viewOfferings": "View offerings",
+          "contact.backTop": "Back to top",
+
+          "footer.addressHtml":
+            "12F, No. 1209, 219 Gasan digital 1-ro, Geumcheon-gu, Seoul, Republic of Korea (Gasan-dong, Byeoksan Digital Valley 6)",
+          "footer.copyright": "© 2025 Turbine Soft. All rights reserved.",
+
+          "form.required":
+            "Please fill in all required fields (Name, Email, Message).",
+          "form.invalidEmail": "Please enter a valid email address.",
+          "form.sending": "Sending...",
+          "form.success":
+            "Your inquiry has been sent successfully. We'll get back to you soon.",
+          "form.failure":
+            "Failed to send. Please try again in a moment. ({error})",
+        },
+      };
+
+      const DEFAULT_LANG = "ko";
+      let currentLang = DEFAULT_LANG;
+
+      function getInitialLang() {
+        try {
+          const saved = localStorage.getItem("ts-lang");
+          if (saved === "ko" || saved === "en") return saved;
+        } catch (_) {}
+        return (navigator.language || "").toLowerCase().startsWith("ko")
+          ? "ko"
+          : "en";
+      }
+
+      function t(key) {
+        const dict = I18N[currentLang] || I18N[DEFAULT_LANG];
+        return dict[key] != null ? dict[key] : key;
+      }
+
+      function applyLanguage(lang) {
+        if (lang !== "ko" && lang !== "en") lang = DEFAULT_LANG;
+        currentLang = lang;
+        const dict = I18N[lang];
+
+        document.documentElement.lang = lang;
+        document.title = dict["meta.title"];
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const value = dict[el.getAttribute("data-i18n")];
+          if (value != null) el.textContent = value;
+        });
+
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+          const value = dict[el.getAttribute("data-i18n-html")];
+          if (value != null) el.innerHTML = value;
+        });
+
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+          const value = dict[el.getAttribute("data-i18n-placeholder")];
+          if (value != null) el.setAttribute("placeholder", value);
+        });
+
+        document.querySelectorAll("[data-i18n-content]").forEach((el) => {
+          const value = dict[el.getAttribute("data-i18n-content")];
+          if (value != null) el.setAttribute("content", value);
+        });
+
+        document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => {
+          const value = dict[el.getAttribute("data-i18n-aria-label")];
+          if (value != null) el.setAttribute("aria-label", value);
+        });
+
+        document.querySelectorAll("[data-lang-set]").forEach((btn) => {
+          btn.setAttribute(
+            "aria-pressed",
+            String(btn.getAttribute("data-lang-set") === lang)
+          );
+        });
+
+        // Keep "Sending..." localized if a request is in flight
+        const submitBtn = document.getElementById("inquirySubmitBtn");
+        if (submitBtn && submitBtn.disabled) {
+          const label = submitBtn.querySelector(
+            '[data-i18n="contact.submit"]'
+          );
+          if (label) label.textContent = dict["form.sending"];
+        }
+
+        try {
+          localStorage.setItem("ts-lang", lang);
+        } catch (_) {}
+      }
 
       // ---------- Mobile menu ----------
       const menuBtn = document.getElementById("menuBtn");
@@ -1526,6 +2077,13 @@
       const inquiryForm = document.getElementById("inquiryForm");
       const inquiryStatus = document.getElementById("inquiryStatus");
       const inquirySubmitBtn = document.getElementById("inquirySubmitBtn");
+      const inquirySubmitLabel = inquirySubmitBtn?.querySelector(
+        '[data-i18n="contact.submit"]'
+      );
+
+      function setSubmitLabel(text) {
+        if (inquirySubmitLabel) inquirySubmitLabel.textContent = text;
+      }
 
       function showStatus(type, message) {
         inquiryStatus.className = `form-status show ${type}`;
@@ -1557,20 +2115,17 @@
 
           // Minimal validation
           if (!name || !email || !message) {
-            showStatus(
-              "error",
-              "필수 항목(Name, Email, Message)을 입력해 주세요."
-            );
+            showStatus("error", t("form.required"));
             return;
           }
           if (!isValidEmail(email)) {
-            showStatus("error", "올바른 이메일 형식이 아닙니다.");
+            showStatus("error", t("form.invalidEmail"));
             return;
           }
 
           // Disable button while sending
           inquirySubmitBtn.disabled = true;
-          inquirySubmitBtn.textContent = "Sending...";
+          setSubmitLabel(t("form.sending"));
 
           // Strapi expects: { data: {...} }
           // company relation:
@@ -1610,22 +2165,28 @@
             }
 
             // Success
-            showStatus(
-              "success",
-              "문의가 성공적으로 전송되었습니다. 빠르게 답변드리겠습니다."
-            );
+            showStatus("success", t("form.success"));
             inquiryForm.reset();
           } catch (err) {
             showStatus(
               "error",
-              `전송에 실패했습니다. 잠시 후 다시 시도해 주세요. (${err.message})`
+              t("form.failure").replace("{error}", err.message)
             );
           } finally {
             inquirySubmitBtn.disabled = false;
-            inquirySubmitBtn.textContent = "Submit";
+            setSubmitLabel(t("contact.submit"));
           }
         });
       }
+
+      // ---------- Language switch ----------
+      document.querySelectorAll("[data-lang-set]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyLanguage(btn.getAttribute("data-lang-set"));
+        });
+      });
+
+      applyLanguage(getInitialLang());
     </script>
   </body>
 </html>
